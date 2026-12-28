@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>fan · Spin up sooner.</title>
+<title>fan · Run your agents. We’ll take the heat.</title>
 <link rel="icon" type="image/svg+xml" href="brand/fan-icon.svg">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#141311;color:#f7f4ee;font:16px/1.5 -apple-system,BlinkMacSystemFont,system-ui,sans-serif}main{max-width:1080px;margin:auto;padding:clamp(18px,5vw,48px) 5%}header,footer,nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}header,footer{justify-content:space-between}img{display:block;width:82px}a{color:#d6d1cb;text-underline-offset:.3em;text-decoration-thickness:1px;text-decoration-color:#696460}a:hover,a:focus-visible,a[aria-current]{color:white;text-decoration-color:#ff8769}h1{font-weight:550;letter-spacing:-.04em;font-size:clamp(26px,4.5vw,46px);margin:1em 0 .48em}video{display:block;background:#201e1a;aspect-ratio:16/9;width:100%;border-radius:14px}footer{margin-top:1.35em;color:#ada69f;font-size:14px}footer a{white-space:nowrap}
+*{box-sizing:border-box}body{margin:0;background:#141311;color:#f7f4ee;font:16px/1.5 -apple-system,BlinkMacSystemFont,system-ui,sans-serif}main{max-width:1080px;margin:auto;padding:clamp(18px,5vw,48px) 5%}header,footer,nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}header,footer{justify-content:space-between}img{display:block;width:82px}a{color:#d6d1cb;text-underline-offset:.3em;text-decoration-thickness:1px;text-decoration-color:#696460}a:hover,a:focus-visible,a[aria-current]{color:white;text-decoration-color:#ff8769}h1{font-weight:550;letter-spacing:-.04em;font-size:clamp(22px,5.7vw,44px);line-height:1.15;text-wrap:balance;margin:1em 0 .7em}h1 span{display:block}h1:lang(zh-Hans){line-height:1.32;letter-spacing:-.02em}#question{color:#ff966c}video{display:block;background:#201e1a;aspect-ratio:16/9;width:100%;border-radius:14px}footer{margin-top:1.35em;color:#ada69f;font-size:14px}footer a{white-space:nowrap}
 </style>
 </head>
 <body>
 <main>
 <header><a href="https://github.com/aa2246740/fan"><img src="brand/fan-dark.svg" alt="fan"></a>
 <nav aria-label="Language"><a id="en" href="?lang=en" lang="en">English</a><a id="zh" href="?lang=zh" lang="zh-Hans">简体中文</a></nav></header>
-<h1 id="headline">Spin up sooner.</h1>
+<h1 id="headline"><span id="hook">Your agent writes the code.</span> <span id="question">Why should you feel the heat?</span></h1>
 <video id="film" controls playsinline preload="metadata" aria-labelledby="headline"></video>
 <noscript><p><a href="media/fan-en.mp4">Watch in English</a> · <a href="media/fan-zh.mp4" lang="zh-Hans">观看中文版</a></p></noscript>
 <footer><span>01:00 &nbsp; / &nbsp; 1080p</span><nav aria-label="Downloads"><a id="mp4" download>MP4</a><a id="captions" download>Subtitles</a><a href="https://github.com/aa2246740/fan">GitHub ↗</a></nav></footer>
@@ -27,8 +27,9 @@ const captions = document.getElementById('captions');
 document.getElementById(lang).setAttribute('aria-current','page');
 if (zh) {
   document.documentElement.lang = 'zh-Hans';
-  document.title = 'fan · 让风扇早点提速';
-  document.getElementById('headline').textContent = '让风扇早点提速。';
+  document.title = 'fan · 你尽管跑 Agent。散热交给 fan。';
+  document.getElementById('hook').textContent = '代码是 Agent 写的。';
+  document.getElementById('question').textContent = '怎么烫的是我的手？';
   captions.textContent = '中文字幕';
 }
 film.poster = 'media/poster-' + lang + '.png';

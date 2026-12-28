@@ -1,10 +1,10 @@
 1
-00:00:00,170 --> 00:00:02,479
-My agent tested code all afternoon.
+00:00:00,420 --> 00:00:02,350
+Your agent writes the code.
 
 2
-00:00:02,830 --> 00:00:04,930
-The palm rest got hot first.
+00:00:02,970 --> 00:00:04,980
+Why should you feel the heat?
 
 3
 00:00:05,430 --> 00:00:08,847
@@ -71,9 +71,9 @@ Right for later.
 Or let your Mac take over.
 
 19
-00:00:54,470 --> 00:00:56,445
-I’ll take a little more fan noise
+00:00:55,180 --> 00:00:56,334
+Run your agents.
 
 20
-00:00:56,445 --> 00:00:58,730
-for a cooler place to rest my hands.
+00:00:56,334 --> 00:00:57,380
+We’ll take the heat.

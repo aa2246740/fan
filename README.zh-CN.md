@@ -5,9 +5,9 @@
 
 [English](README.md) · [技术说明](docs/technical.md) · [实测机型](docs/compatibility.md)
 
-**看屏幕下方的出风口有多热，让风扇早点提速。**
+**代码是 Agent 写的。怎么烫的是我的手？**
 
-[![点击观看 1 分钟短片，面板显示出风口 48°C、风扇 4,100 RPM](docs/media/poster-zh.png)](https://aa2246740.github.io/fan/?lang=zh)
+[![你尽管跑 Agent。散热交给 fan。点击观看 1 分钟短片](docs/media/poster-zh.png)](https://aa2246740.github.io/fan/?lang=zh)
 
 [观看中文版](https://aa2246740.github.io/fan/?lang=zh) · [Watch in English](https://aa2246740.github.io/fan/) · [下载 MP4](https://github.com/aa2246740/fan/raw/refs/heads/main/docs/media/fan-zh.mp4)
 
@@ -15,7 +15,7 @@
 
 我让 AI Agent 连续编译、跑了一下午测试。测试还没跑完，掌托就开始发烫了。有一次，MacBook Pro 由系统调速时，我看到屏幕下方的出风口读数到了 **50°C**。热风一直吹向转轴，我也担心屏幕下沿长时间受热。
 
-我愿意多听一点风声，让风扇早点把热量带走。所以做了 fan。
+我愿意多听一点风声，换手边少一点热。所以做了 **fan**，在 Mac 菜单栏里就能查看出风口温度，让风扇早点提速。
 
 50°C 是那次出风口附近的传感器读数。屏幕玻璃到底有多热、长期受热会不会损伤屏幕，单凭这个读数无法判断。
 

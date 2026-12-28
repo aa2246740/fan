@@ -5,9 +5,9 @@
 
 [简体中文](README.zh-CN.md) · [How it works](docs/technical.en.md) · [Tested Macs](docs/compatibility.md)
 
-**See how hot the vent below your screen gets. Let the fans spin up sooner.**
+**Your agent writes the code. Why should you feel the heat?**
 
-[![Watch the one-minute film about fan. A menu bar panel shows 48°C at the vent and 4,100 RPM.](docs/media/poster-en.png)](https://aa2246740.github.io/fan/)
+[![Run your agents. We’ll take the heat. Watch the one-minute film about fan for Mac.](docs/media/poster-en.png)](https://aa2246740.github.io/fan/)
 
 [Watch in English](https://aa2246740.github.io/fan/) · [观看中文版](https://aa2246740.github.io/fan/?lang=zh) · [Download MP4](https://github.com/aa2246740/fan/raw/refs/heads/main/docs/media/fan-en.mp4)
 
@@ -15,7 +15,7 @@
 
 I left a coding agent running builds and tests all afternoon. The first thing I noticed was the heat under my hands. Once, with macOS controlling the fans, the vent sensor near the hinge on my MacBook Pro read **50°C**. I wondered how much heat was reaching the bottom of the screen.
 
-I'd take a little more fan noise if it meant I could start moving that heat sooner. That's what **fan** lets me choose. The sensor measures heat near the vent. It can't tell us the temperature of the display glass or predict damage.
+I’d trade a little more fan noise for a cooler place to rest my hands. With **fan** in the Mac menu bar, I can check the vent temperature and set the fans to spin up sooner. The sensor measures heat near the vent. It can't tell us the temperature of the display glass or predict damage.
 
 ## Pick a curve
 
