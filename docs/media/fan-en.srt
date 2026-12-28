@@ -1,0 +1,79 @@
+1
+00:00:00,170 --> 00:00:02,479
+My agent tested code all afternoon.
+
+2
+00:00:02,830 --> 00:00:04,930
+The palm rest got hot first.
+
+3
+00:00:05,430 --> 00:00:08,847
+Once, the vent below my screen hit 50°C.
+
+4
+00:00:08,990 --> 00:00:11,634
+All that heat, right under the screen.
+
+5
+00:00:11,634 --> 00:00:13,652
+Why not spin up the fans sooner?
+
+6
+00:00:14,130 --> 00:00:15,590
+So I built fan.
+
+7
+00:00:18,360 --> 00:00:21,340
+See the vent temperature and fan speed at a glance.
+
+8
+00:00:21,970 --> 00:00:23,270
+I leave it on Auto.
+
+9
+00:00:24,130 --> 00:00:26,310
+For big jobs, I switch to Cool.
+
+10
+00:00:27,400 --> 00:00:28,676
+42°C.
+
+11
+00:00:28,676 --> 00:00:30,300
+2,200 RPM.
+
+12
+00:00:31,590 --> 00:00:34,730
+Cool asks for the same speed at 36.5°C.
+
+13
+00:00:35,330 --> 00:00:37,900
+That’s 5.5°C earlier.
+
+14
+00:00:38,380 --> 00:00:40,719
+CPU, heatsink, exhaust.
+
+15
+00:00:40,719 --> 00:00:42,550
+The highest target wins.
+
+16
+00:00:43,390 --> 00:00:45,108
+Drag left for sooner.
+
+17
+00:00:45,108 --> 00:00:46,450
+Right for later.
+
+18
+00:00:51,120 --> 00:00:53,780
+Or let your Mac take over.
+
+19
+00:00:54,470 --> 00:00:56,445
+I’ll take a little more fan noise
+
+20
+00:00:56,445 --> 00:00:58,730
+for a cooler place to rest my hands.

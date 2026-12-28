@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.cola.fanbar</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/usr/local/bin/fanbar</string>
+		<string>daemon</string>
+		<string>--socket</string>
+		<string>/var/run/fanbar.sock</string>
+	</array>
+	<!-- The installer pins the authorized account before bootstrapping. -->
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>FANBAR_CONTROL_UID</key>
+		<string>0</string>
+	</dict>
+	<key>Umask</key>
+	<integer>63</integer>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>KeepAlive</key>
+	<true/>
+	<key>StandardOutPath</key>
+	<string>/var/log/fanbar.log</string>
+	<key>StandardErrorPath</key>
+	<string>/var/log/fanbar.log</string>
+</dict>
+</plist>
