@@ -1,21 +1,30 @@
 # Tested Macs · 实测机型
 
-**fan 0.6.0** · [English](../README.md) · [中文](../README.zh-CN.md)
+**fan 0.6.0** · [English](../README.md) · [中文](../README.zh-CN.md) · [Tested source · 受测源码](https://github.com/aa2246740/fan/commit/7075c8644b0ac9c8e356eed1e560f16424587389)
 
-The arm64 binary targets macOS 13.0. That is a deployment setting. The following results apply only to the environments tested.
+The arm64 binary targets macOS 13.0. Actual coverage is below.
 
-| Mac | System | What passed |
+| Machine | macOS | Read-only hardware check |
 | --- | --- | --- |
-| MacBook Pro (MacBookPro18,1), Apple M1 Pro, two fans | macOS 27.3.1 (26C91), arm64 | Local build, tests, read-only sensor access, communication with an existing helper |
+| MacBook Pro (MacBookPro18,1), Apple M1 Pro, two fans | 27.3.1 (26C91), arm64 | Read both fans, vent, CPU and palm rest without a helper connection. Also read the mode from the existing helper. |
+| Cursor Cloud, VirtualMac2,1, Apple M5 Pro (Virtual) | 26.6.2 (25G83), arm64 | No exposed sensors or fans. The CLI reported `Monitor Only` with the hardware-unavailable message and exited successfully. |
 
-Local tools were Xcode 27.1 (27A9275), macOS SDK 27.0 and Rust 1.93.1. The release build passed strict ad hoc signature verification. The test suite passed 98 unit tests, 5 integration tests using isolated sockets and both languages of the native AppKit harness (31 rendered states per language with simulated readings).
+## Verification
 
-The new client read both fans, the exhaust, palm rest and CPU sensors with an unreachable socket. With the existing helper connected it reported `Active (Helper)` and `Screen Guard (Exhaust)`. This test did not install a new daemon, change fan speeds or verify temperature reduction.
+Both builds ran `./scripts/package.sh` as a regular user. Each passed 98 unit tests and 5 integration tests (zero failures or ignored tests), English and Chinese AppKit checks (31 rendered states per language with simulated readings), an arm64 release build and strict ad hoc signature verification. Formatting and Clippy with warnings treated as errors also passed.
 
-## Limits · 范围
+- **Physical Mac** — Xcode 27.1 (27A9275), macOS SDK 27.0, Rust 1.93.1. A clean build from a Git archive reproduced the result. With the existing helper the 0.6.0 client reported `Active (Helper)` and `Screen Guard (Exhaust)`. A second run pointed at a nonexistent socket confirmed direct sensor reads.
+- **Cursor Cloud** — Xcode 27.2 (27B52), macOS SDK 27.2, Rust 1.101.0. The VM checked out `7075c8644b0ac9c8e356eed1e560f16424587389` and ended at the same revision with a clean working tree. This checks the software path when hardware is absent.
 
-No live test of the 0.6.0 privileged helper, account switching, reboot or overnight wake. Intel, older macOS releases and other physical chip families are unverified. Sensor keys and fan control vary by model and firmware. A fanless Mac has no fans to control.
+To reproduce the read-only probe after building, use `dist/fan.app/Contents/MacOS/fan status`. To exercise the fallback, set `FANBAR_SOCKET` to an unused short path before the command. Neither probe requires installation.
 
-本机是双风扇 M1 Pro MacBook Pro，macOS 27.3.1（26C91）。0.6.0 通过构建、签名校验、98 个单元测试、5 个集成测试和中英文各 31 个模拟面板状态检查。指定不可用的套接字时，新客户端仍能独立读取双风扇和温度。连接原有 Helper 也能读取当前模式。
+**Limits** — No live test of the 0.6.0 privileged helper, writes to fan hardware, account switching, reboot or overnight wake. No measured temperature reduction or display protection claim. Physical M5 Pro, other physical chips, Intel and older macOS versions remain unverified. Sensor keys and fan control vary by model and firmware.
 
-macOS 13 是最低构建目标。新版特权服务安装、实际写转速、多账户切换、重启和过夜唤醒都未在本轮实机验证。未测其他实体芯片、Intel 或旧版 macOS。不同机型和固件能提供的传感器与控制能力各不相同。无风扇机型无法调速。
+## 中文记录
+
+两边都用同一份源码，以普通账户完成打包。每边通过 98 个单元测试、5 个集成测试、中英文各 31 个模拟界面状态检查、arm64 发布构建、临时签名校验、格式检查和 Clippy。没有失败或忽略的 Rust 测试。
+
+- **M1 Pro 实机**运行 macOS 27.3.1（26C91）。0.6.0 客户端能读取旧 Helper 的工作模式。指定不可用的套接字后，仍可直接读取双风扇、出风口、掌托和 CPU 温度。
+- **Cursor 云端**运行 macOS 26.6.2（25G83），系统报告 Apple M5 Pro (Virtual)。虚拟机没有暴露温度探头和风扇。程序正确提示硬件不可用并回到只读状态，退出码为 0。云端开始和结束时提交号一致，工作区干净。
+
+macOS 13 是最低构建目标。本轮未在实体 M5 Pro、其他实体芯片、Intel 或更早系统上实测。未安装新版特权服务，也未实测写转速、多账户切换、重启、过夜唤醒或实际降温幅度。机型和固件会影响传感器及调速能力。无风扇机型无法调速。
